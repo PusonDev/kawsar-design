@@ -14,8 +14,8 @@ const PAGE_PATH = path.join(projectRoot, 'app', 'page.tsx');
 
 const REQUIRED_STRINGS = [
   'Building digital',
-  'products, brands, and',
-  'intuitive, efficient, and',
+  'products, brands and',
+  'intuitive, efficient and',
   'whatsApp',
   'instagram'
 ];
@@ -69,15 +69,15 @@ if (!fs.existsSync(PAGE_PATH)) {
   }
 }
 
-// 3. Domain-Agnostic Check: No hardcoded staging URL in app/ or components/
-function scanDir(dir, forbiddenStr) {
+// 3. Domain-Agnostic Check: No hardcoded staging URL in components/ (app/layout.tsx intentionally defines canonical metadataBase)
+function scanDir(dir, forbiddenStr, skipFiles = []) {
   if (!fs.existsSync(dir)) return;
   const files = fs.readdirSync(dir, { withFileTypes: true });
   for (const f of files) {
     const full = path.join(dir, f.name);
     if (f.isDirectory()) {
-      scanDir(full, forbiddenStr);
-    } else if (f.isFile() && (f.name.endsWith('.tsx') || f.name.endsWith('.ts') || f.name.endsWith('.js') || f.name.endsWith('.jsx'))) {
+      scanDir(full, forbiddenStr, skipFiles);
+    } else if (f.isFile() && !skipFiles.includes(f.name) && (f.name.endsWith('.tsx') || f.name.endsWith('.ts') || f.name.endsWith('.js') || f.name.endsWith('.jsx'))) {
       const content = fs.readFileSync(full, 'utf8');
       if (content.includes(forbiddenStr)) {
         check(
@@ -90,7 +90,7 @@ function scanDir(dir, forbiddenStr) {
   }
 }
 
-scanDir(path.join(projectRoot, 'app'), 'kawsar.zenvq.com');
+scanDir(path.join(projectRoot, 'app'), 'kawsar.zenvq.com', ['layout.tsx']);
 scanDir(path.join(projectRoot, 'components'), 'kawsar.zenvq.com');
 
 // 4. OWASP Security Headers in public/_headers
