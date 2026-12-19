@@ -302,7 +302,7 @@ export default function HomePage() {
             <span className="heading-hero-gradient inline-block">
               <span className="inline-block whitespace-nowrap mb-[1px] md:mb-[2px]">Building digital</span>
               <br />
-              <span className="whitespace-nowrap">products, brands, and</span>
+              <span className="whitespace-nowrap">products, brands and</span>
               <br />
               <span className="whitespace-nowrap">experience.</span>
             </span>
@@ -458,7 +458,7 @@ export default function HomePage() {
                 }}
               >
                 Designing interfaces that
-                <br className="md:hidden" /> are intuitive, efficient, and enjoyable to use.
+                <br className="md:hidden" /> are intuitive, efficient and enjoyable to use.
               </p>
             </div>
 
@@ -659,7 +659,15 @@ export default function HomePage() {
                   color: 'rgb(55, 55, 55)',
                 }}
               >
-                © 2026 All rights reserved.
+                © 2026 All rights reserved.{' '}
+                <a
+                  href="https://zenvq.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:underline"
+                >
+                  ZenVQ
+                </a>
               </p>
 
               {/* Desktop Text Links (>= 810px) */}
