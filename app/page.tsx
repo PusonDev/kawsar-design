@@ -334,7 +334,7 @@ export default function HomePage() {
       {/* =========================================================================
           MIDDLE WHITE SHEET (Houses Client Logos Marquee)
           Surface: Pure White #FFFFFF
-          Seamless flat top behind hero sheet (rounded-t-none), curved bottom (rounded-b-[80px] md:rounded-b-[120px])
+          Continuous flat top behind hero sheet (rounded-t-none), curved bottom (rounded-b-[80px] md:rounded-b-[120px])
           1:1 Framer border stroke #ECEBEA
           ========================================================================= */}
       <section

@@ -43,7 +43,7 @@ This document serves as the supreme design authority for this codebase. Any AI a
   products, brands, and
   experience.
   ```
-- **UX & UI Description:** `Designing interfaces that are intuitive, efficient, and enjoyable to use.`
+- **UX & UI Description:** `Designing interfaces that are intuitive, efficient and enjoyable to use.`
 - **Strict Casing:**
   - `whatsApp` (strict lowercase `w`)
   - `instagram` (strict lowercase `i`)
